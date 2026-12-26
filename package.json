@@ -1,0 +1,78 @@
+{
+  "name": "@logtide/sigma-engine",
+  "version": "1.0.0",
+  "description": "Sigma rule engine for TypeScript: match events, explain results, follow correlations, test rules in CI, convert to SQL",
+  "license": "MIT",
+  "type": "module",
+  "author": "LogTide",
+  "homepage": "https://logtide.dev/docs/sigma-engine/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logtide-dev/logtide-sigma-engine.git"
+  },
+  "bugs": "https://github.com/logtide-dev/logtide-sigma-engine/issues",
+  "keywords": [
+    "sigma",
+    "sigma-rules",
+    "sigmahq",
+    "siem",
+    "detection",
+    "detection-engineering",
+    "security",
+    "threat-detection",
+    "correlation",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./internals": {
+      "types": "./dist/internals.d.ts",
+      "import": "./dist/internals.js"
+    }
+  },
+  "browser": {
+    "./dist/regex-guard.js": "./dist/regex-guard.browser.js"
+  },
+  "bin": {
+    "logtide-sigma-engine": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "js-yaml": "^4.2.0",
+    "safe-regex2": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.19.25",
+    "@types/pg": "^8.15.6",
+    "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.25.12",
+    "pg": "^8.16.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@10.22.0"
+}

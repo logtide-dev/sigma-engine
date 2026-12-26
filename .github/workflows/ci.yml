@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      clickhouse:
+        image: clickhouse/clickhouse-server:24.1
+        ports:
+          - 8123:8123
+        options: >-
+          --health-cmd "clickhouse-client --query 'SELECT 1'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:coverage
+        env:
+          SIGMA_TEST_POSTGRES: postgres://postgres:test@127.0.0.1:5432/postgres
+          SIGMA_TEST_CLICKHOUSE: http://127.0.0.1:8123
+      - name: The packed package works once installed
+        run: |
+          pnpm pack --pack-destination /tmp
+          mkdir /tmp/use && cd /tmp/use && npm init -y >/dev/null && npm install /tmp/logtide-sigma-engine-*.tgz
+          printf 'title: t\nid: t\nlogsource:\n  product: x\ndetection:\n  s:\n    A|re: "^b+$"\n  condition: s\n' > rule.yml
+          printf 'match:\n  - A: bbb\nno_match:\n  - A: c\n' > rule.test.yml
+          npx logtide-sigma-engine test rule.yml
