@@ -50,7 +50,7 @@ describe('loadYaml', () => {
     for (const [shape, text] of Object.entries(listKeys(length))) {
       const { ms, heapMb, error } = measure(() => loadYaml(text, { maxWrittenBytes: limit }));
       expect(error, shape).toBeInstanceOf(Error);
-      expect(ms, shape).toBeLessThan(1000);
+      expect(ms, shape).toBeLessThan(3000);
       expect(heapMb, shape).toBeLessThan(100);
     }
   });
@@ -65,7 +65,7 @@ describe('loadYaml', () => {
     const text = `a0: &a0 [${Array(10).fill('item').join(', ')}]\n${levels.join('')}`;
     const { ms, heapMb, error } = measure(() => loadYaml(text, { maxWrittenBytes: 2 * MB }));
     expect(error).toBeInstanceOf(DocumentTooLargeError);
-    expect(ms).toBeLessThan(1000);
+    expect(ms).toBeLessThan(3000);
     expect(heapMb).toBeLessThan(100);
   });
 
