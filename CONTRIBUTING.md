@@ -17,4 +17,4 @@ SIGMA_TEST_CLICKHOUSE=http://user:password@localhost:8123
 
 A change to how rules match needs a test, and should keep the agreement with the other engines. The commands of the comparison are at the top of `compare/Dockerfile`.
 
-To report a security problem, use [private vulnerability reporting](https://github.com/logtide-dev/logtide-sigma-engine/security/advisories/new) instead of an issue.
+To report a security problem, use [private vulnerability reporting](https://github.com/logtide-dev/sigma-engine/security/advisories/new) instead of an issue.
